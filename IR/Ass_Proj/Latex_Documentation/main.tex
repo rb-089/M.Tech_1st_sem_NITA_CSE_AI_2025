@@ -1,0 +1,189 @@
+\documentclass[12pt,a4paper]{report}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx} % For images
+\usepackage{amsmath}  % For math
+\usepackage{hyperref} % For links
+\usepackage{float}    % To force figure position
+\usepackage{setspace} % For line spacing
+\usepackage{geometry} % Page margins
+
+% Page setup
+\geometry{margin=1in}
+\onehalfspacing
+
+\begin{document}
+
+% ---------------- Title Page ----------------
+\begin{titlepage}
+    \centering
+    \vspace*{3cm}
+    {\Huge \textbf{Information Retrieval Project}}\\[1.5cm]
+    {\Large Collection Analysis on Super User Dataset}\\[2cm]
+
+    {\large Submitted by:}\\
+    {\large Rupam Bhattacharyya (25PCS013)}\\[1cm]
+    {\large Under the guidance of}\\
+    {\large Dr. Dwijen Rudrapal}\\[2cm]
+
+    {\large Department of Computer Science}\\
+    {\large M.Tech 1st Semester}\\
+    {\large Year: 2025}\\
+    \vfill
+\end{titlepage}
+
+% ---------------- Abstract ----------------
+\begin{abstract}
+This project aims to analyze a large dataset from the \textbf{Super User} Stack Exchange platform as part of an Information Retrieval (IR) course. 
+The focus is on building a retrieval system and evaluating it through multiple stages of analysis. 
+So far, we have carried out collection analysis on the dataset, particularly investigating the word distribution using word clouds and validating Zipf’s law on the text data.
+\end{abstract}
+
+% ---------------- Introduction ----------------
+\chapter{Introduction}
+Information Retrieval (IR) is the process of obtaining relevant information from large collections of unstructured data. 
+In this project, we are working with the \textbf{Super User} dataset, which is a Q\&A community within the Stack Exchange network focused on computer software and hardware problems. 
+
+The project is divided into multiple steps:
+\begin{enumerate}
+    \item Downloading and preparing the dataset.
+    \item Performing collection analysis.
+    \item Implementing Boolean and Inverted Index based retrieval systems.
+    \item Designing and evaluating 20 queries on both systems.
+    \item Analyzing performance and providing insights.
+\end{enumerate}
+
+In this document, we report the progress till Step 3.1 (Collection Analysis).
+
+% ---------------- Dataset Description ----------------
+\chapter{Dataset Description}
+The dataset used is the \textbf{Posts.xml} file from the Super User Stack Exchange dump. 
+The size of the file is approximately 1.57 GB, which makes it difficult to open in traditional tools such as MS Excel or VS Code. 
+Therefore, Python scripts with streaming XML parsing were used to handle the data.
+
+For testing purposes, a smaller subset \texttt{Posts\_small.xml} was generated to speed up development and debugging. 
+The dataset consists of \texttt{<row>} entries where each row represents either:
+\begin{itemize}
+    \item A \textbf{Question} (PostTypeId = 1)
+    \item An \textbf{Answer} (PostTypeId = 2)
+\end{itemize}
+
+For Step 3.1, only \textbf{questions} were considered.
+
+% ---------------- Step 3.1: Collection Analysis ----------------
+\chapter{Collection Analysis: Word Distribution}
+\section{Word Clouds}
+The text from question titles and bodies was extracted, cleaned (removal of HTML tags, punctuation, links), and tokenized. 
+Two word clouds were generated:
+\begin{itemize}
+    \item \textbf{With Stopwords:} Shows common words such as “the”, “is”, “how”.
+    \item \textbf{Without Stopwords:} Highlights domain-specific terms such as “windows”, “error”, “driver”, “wifi”.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figure_1.png}
+    \caption{Word Cloud with Stopwords}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figure_2.png}
+    \caption{Word Cloud without Stopwords}
+\end{figure}
+
+\section{Zipf’s Law}
+Word frequencies were computed and plotted against their rank in a log-log scale. 
+As expected, the distribution followed a power-law curve, thereby validating Zipf’s law in natural language text.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Figure_3.png}
+    \caption{Zipf’s Law on Super User Questions}
+\end{figure}
+
+\section{Top Tags Analysis}
+
+The \texttt{Tags} attribute of each question post was extracted to study the thematic distribution of the dataset. 
+Tags in the Super User dataset are separated by the `|` symbol (for example: \texttt{|mac|crash|boot-camp|}). 
+After parsing and counting, the following \textbf{Top 10 Tags} were identified:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|r|}
+\hline
+\textbf{Tag} & \textbf{Frequency} \\
+\hline
+linux & 58,781 \\
+windows & 55,156 \\
+windows-7 & 47,157 \\
+windows-10 & 38,654 \\
+networking & 34,510 \\
+microsoft-excel & 25,871 \\
+macos & 22,021 \\
+ubuntu & 21,914 \\
+hard-drive & 15,377 \\
+wireless-networking & 14,877 \\
+\hline
+\end{tabular}
+\caption{Top 10 Tags in the Super User Dataset}
+\end{table}
+
+Furthermore, the distribution of the top 20 tags was visualized as a bar chart. 
+The ``Others'' category represents the aggregation of all remaining tags not in the top 20.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{tags_distribution.png}
+    \caption{Top 20 Tags Distribution (Super User Questions)}
+\end{figure}
+
+This analysis shows that operating system related tags such as 
+\texttt{linux}, \texttt{windows}, \texttt{windows-7}, and \texttt{windows-10} 
+dominate the dataset. 
+Other popular categories include \texttt{networking}, \texttt{microsoft-excel}, and \texttt{macos}. 
+This indicates that a significant proportion of the community’s questions are related to 
+operating system troubleshooting and configuration.
+
+
+\section{Average Length of Questions and Answers}
+
+To better understand the verbosity of the dataset, we analyzed the length of questions and answers in terms of both words and sentences. The results are summarized below:
+
+\begin{itemize}
+    \item Average words per Question (title + body): \textbf{175.57}
+    \item Average sentences per Question body: \textbf{6.92}
+    \item Average words per Answer: \textbf{125.98}
+    \item Average sentences per Answer: \textbf{5.26}
+\end{itemize}
+
+From this analysis, it is observed that questions are generally more verbose than answers. On average, questions contain around seven sentences and more words, as users tend to provide context, error messages, or system details. Answers, on the other hand, are more concise, averaging five sentences, reflecting their explanatory nature aimed at solving the problem directly.
+
+
+\section{Length Distributions of Questions and Answers}
+
+In addition to averages, we analyzed the distribution of lengths of questions and answers in the dataset. Figures \ref{fig:q_length} and \ref{fig:a_length} show histograms of word counts.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{question_length_hist.png}
+    \caption{Distribution of Question Lengths (in words)}
+    \label{fig:q_length}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{answer_length_hist.png}
+    \caption{Distribution of Answer Lengths (in words)}
+    \label{fig:a_length}
+\end{figure}
+
+The histograms indicate that while some posts are very long, the majority of both questions and answers contain fewer than 200 words. This confirms that the dataset has a long-tail distribution, where a small number of posts are extremely verbose, but most remain concise.
+
+
+
+
+
+% ---------------- End ----------------
+\end{document}
